@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaker Challenge - Monitor Display</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+        .timer-display { font-size: 8rem; font-weight: bold; text-align: center; }
+        .timer-prep { color: #ff9800; } /* Arancione per la fase iniziale dell'articolo */
+        .timer-warning { color: #f44336; } /* Rosso per il cambio traccia */
+        .display-panel { margin-top: 50px; }
+        .hidden { display: none; }
+        /* Stile News Flash */
+        #newsDisplay { background-color: #ffeb3b; border-left: 6px solid #ff5722; padding: 16px; font-size: 2rem; font-weight: bold; }
+    </style>
+</head>
+<body class="w3-black w3-padding-32">
+
+    <div class="w3-container">
+        
+        <div id="Intervista" class="w3-container tab-content" style="display:none">
+            <div class="w3-card-4 w3-dark-grey w3-center w3-padding-32 display-panel">
+                <h1 class="w3-xxxlarge">MODALITÀ INTERVISTA</h1>
+                <div class="timer-display" id="timerIntervista">00:00</div>
+                <p id="trackIntervista" class="w3-xlarge w3-text-light-grey">In attesa del segnale della regia...</p>
+            </div>
+        </div>
+
+        <div id="Improvvisazione" class="w3-container tab-content" style="display:none">
+            <div class="w3-card-4 w3-dark-grey w3-center w3-padding-32 display-panel">
+                <h1 class="w3-xxxlarge">MODALITÀ IMPROVVISAZIONE</h1>
+                <div class="timer-display" id="timerImprovvisazione">00:00</div>
+                <p id="trackImprovvisazione" class="w3-xlarge w3-text-light-grey">In attesa del segnale della regia...</p>
+                
+                <div id="newsDisplay" class="w3-margin-top w3-animate-zoom hidden">
+                    <span class="w3-text-red">⚠️ BREAKING NEWS:</span>
+                    <div id="newsContent" class="w3-text-black">Testo della notizia...</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="Back2Back" class="w3-container tab-content" style="display:none">
+            <div class="w3-card-4 w3-dark-grey w3-center w3-padding-32 display-panel">
+                <h1 class="w3-xxxlarge">MODALITÀ BACK2BACK</h1>
+                <div class="timer-display" id="timerBack2Back">00:00</div>
+                <p id="trackBack2Back" class="w3-xlarge w3-text-light-grey">In attesa del segnale della regia...</p>
+                <p id="trackNextBack2Back" class="w3-large w3-text-cyan">Prossimo brano: ---</p>
+            </div>
+        </div>
+
+        <div id="Articolo" class="w3-container tab-content" style="display:none">
+            <div class="w3-card-4 w3-dark-grey w3-center w3-padding-32 display-panel">
+                <h1 class="w3-xxxlarge">MODALITÀ ARTICOLO</h1>
+                <div class="timer-display" id="timerArticolo">00:00</div>
+                <p id="trackArticolo" class="w3-xlarge w3-text-light-grey">In attesa del segnale della regia...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

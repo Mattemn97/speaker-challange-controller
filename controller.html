@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaker Challenge - Regia Controller</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+        .tab-content { display: none; }
+        .active-tab { display: block; }
+    </style>
+</head>
+<body class="w3-light-grey">
+
+    <div class="w3-bar w3-black w3-center">     
+        <button class="w3-bar-item w3-button tablink w3-red" onclick="openControllerTab(event, 'Impostazioni')">Impostazioni</button>
+        <button class="w3-bar-item w3-button tablink" onclick="openControllerTab(event, 'RegiaArticolo')">Articolo</button>
+        <button class="w3-bar-item w3-button tablink" onclick="openControllerTab(event, 'RegiaBack2Back')">Back2Back</button>
+        <button class="w3-bar-item w3-button tablink" onclick="openControllerTab(event, 'RegiaImprovvisazione')">Improvvisazione</button>
+        <button class="w3-bar-item w3-button tablink" onclick="openControllerTab(event, 'RegiaIntervista')">Intervista</button>
+    </div>
+
+    <div id="Impostazioni" class="w3-container w3-padding-24 tab-content active-tab">
+        <div class="w3-white w3-padding w3-card-4">
+            <h2>Pannello Configurazione & Caricamento</h2>
+            <p>Carica i brani per ogni modalità e imposta i tempi (in secondi).</p>
+
+            <form id="configForm">
+                <div class="w3-section w3-border-bottom w3-padding-8">
+                    <h3>Intervista</h3>
+                    <label>Brani Musicali:</label>
+                    <input type="file" id="fileIntervista" class="w3-input w3-border" multiple accept="audio/*">
+                    <label class="w3-margin-top">Durata Totale (sec):</label>
+                    <input type="number" id="timeIntervista" class="w3-input w3-border" value="30" min="10">
+                </div>
+
+                <div class="w3-section w3-border-bottom w3-padding-8">
+                    <h3>Improvvisazione</h3>
+                    <label>Brani Musicali:</label>
+                    <input type="file" id="fileImprovvisazione" class="w3-input w3-border" multiple accept="audio/*">
+                    <label class="w3-margin-top">Durata Totale (sec):</label>
+                    <input type="number" id="timeImprovvisazione" class="w3-input w3-border" value="60" min="20">
+                    <label class="w3-margin-top">News (una per riga):</label>
+                    <textarea id="newsTextarea" class="w3-input w3-border" rows="4"></textarea>
+                </div>
+
+                <div class="w3-section w3-border-bottom w3-padding-8">
+                    <h3>Back2Back</h3>
+                    <div class="w3-row-padding" style="padding:0;">
+                        <div class="w3-half">
+                            <label>Brano A (Primo):</label>
+                            <input type="file" id="fileBack2BackA" class="w3-input w3-border" accept="audio/*">
+                        </div>
+                        <div class="w3-half">
+                            <label>Brano B (Secondo):</label>
+                            <input type="file" id="fileBack2BackB" class="w3-input w3-border" accept="audio/*">
+                        </div>
+                    </div>
+                    <label class="w3-margin-top" style="display:block;">Durata Totale della Prova (sec):</label>
+                    <input type="number" id="timeBack2Back" class="w3-input w3-border" value="60" min="20">
+                </div>
+
+                <div class="w3-section w3-border-bottom w3-padding-8">
+                    <h3>Articolo</h3>
+                    <label>Brani Musicali:</label>
+                    <input type="file" id="fileArticolo" class="w3-input w3-border" multiple accept="audio/*">
+                    <label class="w3-margin-top">Durata Totale (sec):</label>
+                    <input type="number" id="timeArticolo" class="w3-input w3-border" value="45" min="10">
+                </div>
+
+                <button type="submit" class="w3-button w3-blue w3-margin-top w3-block">Salva Impostazioni Locali</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="RegiaArticolo" class="w3-container w3-padding-24 tab-content">
+        <div class="w3-card-4 w3-white w3-center w3-padding-32">
+            <h2>Regia: Modalità Articolo</h2>
+            <div class="w3-padding-16">
+                <button class="w3-button w3-green w3-xlarge w3-margin" onclick="startArticolo()">▶ Avvia Prova sul Display</button>
+                <button class="w3-button w3-red w3-xlarge w3-margin" onclick="stopAll()">⏹ Interrompi Tutto</button>
+            </div>
+            <p id="regiaTrackArticolo" class="w3-text-grey">Stato: In attesa</p>
+        </div>
+    </div>
+
+    <div id="RegiaBack2Back" class="w3-container w3-padding-24 tab-content">
+        <div class="w3-card-4 w3-white w3-center w3-padding-32">
+            <h2>Regia: Modalità Back2Back</h2>
+            <div class="w3-padding-16">
+                <button class="w3-button w3-green w3-xlarge w3-margin" onclick="startBack2Back()">▶ Avvia Prova sul Display</button>
+                <button class="w3-button w3-red w3-xlarge w3-margin" onclick="stopAll()">⏹ Interrompi Tutto</button>
+            </div>
+            <p id="regiaTrackBack2Back" class="w3-text-grey">Stato: In attesa</p>
+        </div>
+    </div>
+
+    <div id="RegiaImprovvisazione" class="w3-container w3-padding-24 tab-content">
+        <div class="w3-card-4 w3-white w3-center w3-padding-32">
+            <h2>Regia: Modalità Improvvisazione</h2>
+            <div class="w3-padding-16">
+                <button class="w3-button w3-green w3-xlarge w3-margin" onclick="startImprovvisazione()">▶ Avvia Prova sul Display</button>
+                <button class="w3-button w3-red w3-xlarge w3-margin" onclick="stopAll()">⏹ Interrompi Tutto</button>
+            </div>
+            <p id="regiaTrackImprovvisazione" class="w3-text-grey">Stato: In attesa</p>
+        </div>
+    </div>
+
+    <div id="RegiaIntervista" class="w3-container w3-padding-24 tab-content">
+        <div class="w3-card-4 w3-white w3-center w3-padding-32">
+            <h2>Regia: Modalità Intervista</h2>
+            <div class="w3-padding-16">
+                <button class="w3-button w3-green w3-xlarge w3-margin" onclick="startIntervista()">▶ Avvia Prova sul Display</button>
+                <button class="w3-button w3-red w3-xlarge w3-margin" onclick="stopAll()">⏹ Interrompi Tutto</button>
+            </div>
+            <p id="regiaTrackIntervista" class="w3-text-grey">Stato: In attesa</p>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/modes.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Semplice gestione tab esclusiva per il controller
+        function openControllerTab(evt, tabName) {
+            const contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active-tab");
+            }
+            const links = document.getElementsByClassName("tablink");
+            for (let i = 0; i < links.length; i++) {
+                links[i].classList.remove("w3-red");
+            }
+            document.getElementById(tabName).classList.add("active-tab");
+            evt.currentTarget.classList.add("w3-red");
+        }
+    </script>
+</body>
+</html>
