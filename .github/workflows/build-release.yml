@@ -1,98 +1,69 @@
-name: Test, Build and Release EXE
+name: Test, sito e app desktop
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
-  contents: write  # necessario per creare la release
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
-    name: Run Pytest
+    name: Controlli e test
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.11'
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pytest colorama
+  pages:
+    name: Pubblica la versione web
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
 
-  build:
-    name: Build EXE
+  desktop:
+    name: App desktop Windows
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
     runs-on: windows-latest
-    needs: test  # ⬅️ esegui solo se i test passano
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install pyinstaller
-          pip install -r requirements.txt
-
-      - name: Build EXE
-        run: |
-          pyinstaller --onefile main.py
-
-      - name: Copy support files
-        run: |
-          Copy-Item -Path news.txt -Destination dist/
-          Copy-Item -Path config.txt -Destination dist/
-
-      - name: Upload EXE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: my_executable
-          path: dist/
-
-  release:
-    name: Create Release
-    runs-on: ubuntu-latest
-    needs: build  # ⬅️ solo dopo build
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: my_executable
-          path: ./dist
-
-      - name: Copy config files
-        run: |
-          cp config.txt dist/
-          cp news.txt dist/
-
-      - name: Create ZIP file
-        run: |
-          cd dist
-          zip -r SpeakerChallangeController-Release.zip main.exe config.txt news.txt
-
-      - name: Create GitHub Release
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist
+      - name: Crea la release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: "Release ${{ github.run_number }}"
-          files: ./dist/SpeakerChallangeController-Release.zip
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: v2.0.${{ github.run_number }}
+          name: "Speaker Challenge Controller 2.0.${{ github.run_number }}"
+          body: |
+            App desktop per Windows: scarica il file `.exe` e avvialo, non serve installare nulla.
+            La versione web è sempre disponibile su https://mattemn97.github.io/speaker-challange-controller/
+          files: release/*.exe

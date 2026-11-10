@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <script src="./mf-log.js" data-app="speaker-regia"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speaker Challenge · Regia</title>
+  <meta name="description" content="Regia per allenarsi come speaker radiofonici: articolo, back2back, improvvisazione e intervista con tappeti musicali, timer e notizie lampo.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='78' font-size='80' text-anchor='middle'>🎙️</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="./mf-theme.js"></script>
+</head>
+<body>
+  <header class="mf-topbar">
+    <a class="mf-home" href="https://mattemn97.github.io/" title="Torna al sito di Matteo Filippini"><span class="mf-mark">MF</span><span class="mf-home-name">Matteo Filippini</span></a>
+    <span class="mf-sep">/</span>
+    <h1 class="mf-app-title">Speaker Challenge · Regia</h1>
+    <div class="mf-topbar-actions">
+      <button class="mf-btn mf-btn-sm" id="btnDisplay" type="button"><i class="fa-solid fa-display"></i> <span>Apri display</span></button>
+      <a class="mf-btn mf-btn-sm web-only" id="lnkDownload" href="https://github.com/Mattemn97/speaker-challange-controller/releases/latest" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> <span>App desktop</span></a>
+      <a class="mf-icon-btn" href="https://github.com/Mattemn97/speaker-challange-controller" target="_blank" rel="noopener" aria-label="Codice su GitHub"><i class="fa-brands fa-github"></i></a>
+      <button class="mf-icon-btn" id="mfTheme" type="button" aria-label="Cambia tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </div>
+  </header>
+
+  <main class="mf-main">
+    <section class="mf-hero">
+      <p class="mf-eyebrow">// on air tra 3, 2, 1…</p>
+      <h1>Speaker Challenge</h1>
+      <p>Allenati come uno speaker radiofonico: scegli una modalità, la regia gestisce tappeto musicale, tempi, notizie lampo e gong. Apri il <strong>display</strong> su un secondo schermo per chi parla.</p>
+    </section>
+
+    <div class="layout">
+      <!-- In onda -->
+      <section class="mf-card live" aria-live="polite">
+        <div class="mf-card-head">
+          <h2><i class="fa-solid fa-tower-broadcast"></i> In onda</h2>
+          <span class="mf-pill" id="liveStatus">In attesa</span>
+        </div>
+        <div class="live-body">
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+            <div class="ring-text"><span id="liveTimer">00:00</span><small id="livePhase">Scegli una modalità</small></div>
+          </div>
+          <div class="live-info">
+            <p><span class="muted small">Modalità</span><strong id="liveMode">—</strong></p>
+            <p><span class="muted small">Brano</span><strong id="liveTrack">—</strong></p>
+            <p><span class="muted small">Prossimo</span><strong id="liveNext">—</strong></p>
+            <p><span class="muted small">Tempo totale rimasto</span><strong id="liveTotal" class="mono">—</strong></p>
+          </div>
+        </div>
+        <div id="liveNews" class="news hidden"><i class="fa-solid fa-bolt"></i> <span></span></div>
+        <div id="liveError" class="mf-alert err hidden"></div>
+        <button class="mf-btn mf-btn-block stop" id="btnStop" type="button" disabled><i class="fa-solid fa-stop"></i> Ferma tutto</button>
+      </section>
+
+      <!-- Modalità -->
+      <section class="modes" id="modes"></section>
+    </div>
+
+    <nav class="tabs mf-chips" role="tablist">
+      <button class="mf-chip active" data-tab="brani" role="tab"><i class="fa-solid fa-music"></i> Brani</button>
+      <button class="mf-chip" data-tab="tempi" role="tab"><i class="fa-solid fa-stopwatch"></i> Tempi e volumi</button>
+      <button class="mf-chip" data-tab="notizie" role="tab"><i class="fa-solid fa-newspaper"></i> Notizie lampo</button>
+    </nav>
+
+    <section class="panel" data-panel="brani">
+      <p class="muted small panel-intro web-only">I brani restano salvati in questo browser: non serve ricaricarli ogni volta. Per la Back2Back servono almeno due brani.</p>
+      <p class="muted small panel-intro desktop-only">Puoi collegare una cartella del computer per ogni modalità (come il vecchio config.txt) e/o aggiungere singoli brani.</p>
+      <div class="libs" id="libs"></div>
+    </section>
+
+    <section class="panel hidden" data-panel="tempi">
+      <form class="mf-card settings" id="settingsForm"></form>
+    </section>
+
+    <section class="panel hidden" data-panel="notizie">
+      <div class="mf-card">
+        <div class="mf-card-head">
+          <h2><i class="fa-solid fa-bolt"></i> Notizie lampo <span class="mf-pill" id="newsCount">0</span></h2>
+          <div class="row">
+            <label class="mf-chip toggle"><input type="checkbox" id="removeUsed"> Togli quelle già usate</label>
+            <button class="mf-btn mf-btn-sm" id="btnNewsDefault" type="button"><i class="fa-solid fa-rotate-left"></i> Ripristina esempi</button>
+          </div>
+        </div>
+        <p class="muted small">Una notizia per riga. Nell'improvvisazione ne compare una a sorpresa durante la prova.</p>
+        <textarea id="newsText" class="mf-input news-text" rows="10" spellcheck="true"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mf-footer"><span id="footVersion"></span> · <a href="https://mattemn97.github.io/">mattemn97.github.io</a></footer>
+
+  <script type="module" src="./src/regia.ts"></script>
+</body>
+</html>

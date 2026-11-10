@@ -1,0 +1,49 @@
+{
+  "name": "speaker-challenge-controller",
+  "productName": "Speaker Challenge Controller",
+  "version": "2.0.0",
+  "description": "Regia e display per allenarsi come speaker radiofonici: articolo, back2back, improvvisazione e intervista.",
+  "author": "Matteo Filippini",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build:web": "vite build",
+    "build:electron": "tsc -p electron/tsconfig.json && node electron/rename-cjs.mjs",
+    "build": "npm run build:web && npm run build:electron",
+    "typecheck": "tsc --noEmit && tsc -p electron/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "desktop": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win portable --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "io.github.mattemn97.speakerchallenge",
+    "productName": "Speaker Challenge Controller",
+    "artifactName": "SpeakerChallengeController-${version}-portable.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "esbuild@0.21.5": true
+  }
+}

@@ -170,3 +170,9 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Node / build
+node_modules/
+dist/
+dist-electron/
+release/

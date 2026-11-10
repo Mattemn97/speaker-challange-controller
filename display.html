@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <script src="./mf-log.js" data-app="speaker-display"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speaker Challenge · Display</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='78' font-size='80' text-anchor='middle'>🎙️</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="display">
+  <main class="stage" id="stage" data-kind="idle">
+    <div class="onair" id="onair"><span class="dot"></span> ON AIR</div>
+    <p class="d-mode" id="dMode">Speaker Challenge</p>
+    <p class="d-phase" id="dPhase">In attesa della regia…</p>
+    <div class="d-timer" id="dTimer">00:00</div>
+    <div class="d-bar"><div id="dBar"></div></div>
+    <div class="d-tracks">
+      <span id="dTrack"></span>
+      <span id="dNext" class="muted"></span>
+    </div>
+    <div class="d-news hidden" id="dNews">
+      <span class="d-news-tag"><i class="fa-solid fa-bolt"></i> Notizia lampo</span>
+      <p id="dNewsText"></p>
+    </div>
+  </main>
+  <button class="fs-btn" id="btnFs" type="button" title="Schermo intero (F)"><i class="fa-solid fa-expand"></i></button>
+  <script type="module" src="./src/display.ts"></script>
+</body>
+</html>
