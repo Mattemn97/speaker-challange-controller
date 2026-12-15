@@ -1,4 +1,4 @@
-name: Test, sito e app desktop
+name: Test e app desktop
 
 on:
   push:
@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -29,21 +27,6 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:web
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  pages:
-    name: Pubblica la versione web
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: test
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v4
 
   desktop:
     name: App desktop Windows
