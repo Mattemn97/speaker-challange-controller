@@ -2,7 +2,7 @@
 
 Regia e display per allenarsi come speaker radiofonici. La regia gestisce tappeto musicale, tempi, notizie lampo e gong; il display mostra a chi parla timer, fase e notizia, anche su un secondo schermo.
 
-**▶ Provalo subito nel browser: [mattemn97.github.io/speaker-challange-controller](https://mattemn97.github.io/speaker-challange-controller/)**
+**▶ Provalo subito nel browser: [matteo-filippini.it/speaker-challange-controller](https://www.matteo-filippini.it/speaker-challange-controller/)**
 **⬇ App desktop per Windows: [ultima release](https://github.com/Mattemn97/speaker-challange-controller/releases/latest)** (file `.exe` portatile, non serve installarlo)
 
 Questa repo unisce le due versioni precedenti: il controller da terminale in Python e la versione web `speaker-challange-controller-web`. Ora è un solo progetto TypeScript con lo stesso codice per web e desktop.

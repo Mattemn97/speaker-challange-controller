@@ -65,5 +65,5 @@ jobs:
           name: "Speaker Challenge Controller 2.0.${{ github.run_number }}"
           body: |
             App desktop per Windows: scarica il file `.exe` e avvialo, non serve installare nulla.
-            La versione web è sempre disponibile su https://mattemn97.github.io/speaker-challange-controller/
+            La versione web è sempre disponibile su https://www.matteo-filippini.it/speaker-challange-controller/
           files: release/*.exe
